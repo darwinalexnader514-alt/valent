@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Propuesta</title>
+  <style>
+    body {
+      background-color: #ffe6f0;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 50px;
+    }
+    .card {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      display: inline-block;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+    h2 {
+      color: #ff3366;
+    }
+    .options {
+      margin-top: 20px;
+    }
+    .options button {
+      margin: 10px;
+      padding: 10px 20px;
+      font-size: 18px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.3s ease; /* animación suave */
+    }
+    .yes {
+      background-color: #ff3366;
+      color: white;
+    }
+    .no {
+      background-color: #ccc;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>❤️ ¡BRITHANYYYYYYYY! </h2>
+    <center><img src="img/stiker.jpg" width="250" height="250"></center>
+    <h2>❤️ ¿QUIERES SER MI SAN VALENTIN? </h2>
+    <p>Eres la mejor compañera, amiga del mundooo</p>
+    (PA QUE NO PASES SOLAAA) 😁
+    <div class="options">
+      <!-- El botón SI lleva a si.html -->
+      <button class="yes" id="btnSi" onclick="location.href='si.html'">SI</button>
+      <button class="no" id="btnNo">NO</button>
+    </div>
+  </div>
+
+  <script>
+    const btnSi = document.getElementById("btnSi");
+    const btnNo = document.getElementById("btnNo");
+
+    let siScale = 1;   // tamaño inicial del botón SI
+    let noScale = 1;   // tamaño inicial del botón NO
+
+    btnNo.addEventListener("click", () => {
+      // cada vez que se presiona NO, el SI crece y el NO se achica
+      siScale += 0.2;   // aumenta el tamaño del SI
+      noScale -= 0.1;   // reduce el tamaño del NO
+
+      btnSi.style.transform = `scale(${siScale})`;
+      btnNo.style.transform = `scale(${noScale})`;
+
+      // si el NO se hace demasiado pequeño, lo ocultamos
+      if (noScale <= 0.2) {
+        btnNo.style.display = "none";
+      }
+    });
+  </script>
+</body>
+</html>
+
